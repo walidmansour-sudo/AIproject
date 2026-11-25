@@ -1,0 +1,91 @@
+# ============================================================
+# .gitignore : text2sql (Chinook)
+# IMPORTANT : ce fichier doit s'appeler exactement ".gitignore" (avec le point),
+# et non "_gitignore" comme dans ton dossier actuel.
+# ============================================================
+
+# ---------- Secrets (ne JAMAIS commiter) ----------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.toml
+.streamlit/secrets.toml
+secrets.json
+credentials.json
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---------- Environnements virtuels ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Tests, couverture, caches ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- Éditeurs / IDE ----------
+.vscode/
+.idea/
+*.code-workspace
+
+# ---------- Système ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Journaux et fichiers temporaires ----------
+*.log
+*.tmp
+*.bak
+*.swp
+feedback_log.*
+
+# ---------- Fine-tuning : fichiers lourds ou régénérables ----------
+# Poids de modèles et adaptateurs (trop gros pour GitHub, limite 100 Mo par fichier)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+adapter_model*/
+lora_*/
+outputs/
+checkpoints/
+wandb/
+
+# Données d'entraînement générées par training/*.py (se régénèrent en 3 commandes)
+training/data/pairs_raw.jsonl
+training/data/pairs_verified.jsonl
+training/data/train.jsonl
+training/data/val.jsonl
+
+# ---------- Base de données ----------
+# data/chinook.sqlite est volontairement COMMITÉE (petite, ~1 Mo, licence libre),
+# pour que le projet fonctionne juste après un "git clone".
+# Si tu préfères ne pas la publier, décommente la ligne suivante
+# et explique dans le README où la télécharger :
+# data/chinook.sqlite
+
+# Autres bases locales éventuelles
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
