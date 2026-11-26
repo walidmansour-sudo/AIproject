@@ -392,6 +392,8 @@ Le modèle local (Ollama) ne peut pas tourner sur un hébergement gratuit (pas d
 | `LLM_BASE_URL` | adresse de l'API | `https://api.groq.com/openai/v1` |
 | `LLM_MODEL` | nom du modèle chez ce fournisseur | `llama-3.3-70b-versatile` |
 | `LLM_FALLBACK_MODEL` | modèle de secours (facultatif), essayé si le premier est surchargé ou retiré | aucun |
+| `LLM_TIMEOUT` | attente maximale par essai, en secondes (facultatif) | `45` |
+| `LLM_REASONING_EFFORT` | `low` pour accélérer un modèle qui réfléchit (facultatif ; certains fournisseurs le refusent) | aucun |
 
 ### Fournisseurs gratuits possibles
 
@@ -528,6 +530,7 @@ python tests.py
 | `unexpected keyword argument 'width'` | version de Streamlit trop ancienne | `python -m pip install -U streamlit`. |
 | Erreur 404 « model not found » (version en ligne) | le modèle gratuit a été retiré ou son nom est faux | Choisir un modèle de la liste actuelle du fournisseur et mettre à jour `LLM_MODEL`. |
 | Erreur 401 ou 403 (version en ligne) | clé refusée ou mal copiée, ou service non disponible dans votre région | Recréer la clé (sans espace ni guillemet en trop dans les Secrets) ; sinon essayer un autre fournisseur du tableau de la [section 10](#10-mettre-lapplication-en-ligne-gratuit). |
+| « The read operation timed out » / « n'a pas répondu à temps » | le modèle gratuit est surchargé et ne répond pas | L'application réessaie une fois puis passe à `LLM_FALLBACK_MODEL`. Sinon, changer `LLM_MODEL` (un modèle `…lite…` est souvent plus rapide), ou essayer `LLM_REASONING_EFFORT = "low"`. |
 | Erreur 503 « high demand » (version en ligne) | modèle gratuit temporairement surchargé | Rien à faire : l'application réessaie 3 fois (2, 5 puis 10 s) puis passe à `LLM_FALLBACK_MODEL` s'il est défini. Sinon, réessayer dans une minute ou changer `LLM_MODEL`. |
 | Erreur 429 (version en ligne) | quota gratuit atteint | Attendre quelques minutes ; en évaluation, ajouter une pause entre les appels. |
 | « Service injoignable » (version en ligne) | `LLM_BASE_URL` incorrect ou fournisseur inaccessible | Vérifier l'adresse (elle se termine généralement par `/v1`, sauf Gemini : `…/v1beta/openai/`) et tester un autre fournisseur. |

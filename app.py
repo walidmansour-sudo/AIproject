@@ -177,7 +177,7 @@ if prompt:
                 res = solve(prompt, get_schema(), conn, None, EXAMPLES if use_examples else None, retries, model)
         except Exception as e:
             if CLOUD:
-                st.error(f"Le service de génération n'a pas répondu : {e}\n\nRéessaie dans une minute (quota gratuit partagé).")
+                st.error(f"Le service de génération n'a pas répondu : {e}\n\nIl est peut-être surchargé (quota gratuit partagé) : réessaie dans une minute.")
             else:
                 st.error(f"Impossible de joindre ollama ou le modèle « {model} » : {e}\n\n"
                          "Vérifie que ollama est lancé et que le modèle est installé (`ollama list`).")

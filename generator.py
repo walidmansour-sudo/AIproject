@@ -15,6 +15,8 @@ MODEL = "qwen2.5-coder:7b"   # modèle ollama local (commande : ollama list)
 #   LLM_BASE_URL  adresse de l'API                  (défaut : Groq)
 #   LLM_MODEL     nom du modèle chez ce fournisseur (défaut : llama-3.3-70b-versatile)
 #   LLM_FALLBACK_MODEL  modèle de secours, essayé si le premier est surchargé ou retiré (facultatif)
+#   LLM_TIMEOUT         attente maximale par essai, en secondes (défaut : 45)
+#   LLM_REASONING_EFFORT  « low » pour accélérer les modèles qui réfléchissent (facultatif ; refusé par certains fournisseurs)
 # Les anciens noms GROQ_API_KEY / GROQ_MODEL restent acceptés.
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_API_MODEL = "llama-3.3-70b-versatile"
@@ -74,13 +76,15 @@ RETRY_DELAYS = (2, 5, 10)                  # secondes d'attente avant chaque nou
 
 def _post_once(base: str, key: str, model: str, messages) -> str:
     payload = {"model": model, "messages": messages, "temperature": 0}
+    if os.environ.get("LLM_REASONING_EFFORT"):
+        payload["reasoning_effort"] = os.environ["LLM_REASONING_EFFORT"]
     if "groq.com" in base:
         payload["seed"] = 42   # reproductibilité (ce paramètre n'est pas accepté partout)
     req = urllib.request.Request(
         f"{base}/chat/completions", data=json.dumps(payload).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
                  "User-Agent": "text2sql-chinook/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with urllib.request.urlopen(req, timeout=float(os.environ.get("LLM_TIMEOUT", "45"))) as r:
         data = json.load(r)
     return data["choices"][0]["message"]["content"] or ""
 
@@ -97,6 +101,7 @@ def _call_api(messages, model=None) -> str:
 
     last_error = None
     for m in models:
+        timeouts = 0
         for delay in (0,) + RETRY_DELAYS:
             if delay:
                 time.sleep(delay)
@@ -107,6 +112,11 @@ def _call_api(messages, model=None) -> str:
                 last_error = RuntimeError(f"Le service de génération a répondu {e.code} (modèle {m}) : {body}")
                 if e.code not in RETRY_CODES:
                     break                      # erreur définitive pour ce modèle : essayer le suivant
+            except TimeoutError:                   # le service ne répond pas : probablement surchargé
+                timeouts += 1
+                last_error = RuntimeError(f"Le service n'a pas répondu à temps (modèle {m}) : il est probablement surchargé.")
+                if timeouts >= 2:
+                    break                      # inutile d'attendre encore : essayer le modèle suivant
             except urllib.error.URLError as e:
                 last_error = RuntimeError(f"Service injoignable ({e.reason}). Vérifie LLM_BASE_URL et ta connexion.")
             except (KeyError, IndexError, ValueError) as e:
