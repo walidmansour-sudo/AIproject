@@ -1,0 +1,2277 @@
+[
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont un numéro de fax renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Fax IS NOT NULL;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les lignes de facture de la base.",
+  "sql": "SELECT COUNT(*) FROM InvoiceLine;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Minas' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Minas';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Toquinho & Vinícius a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Toquinho & Vinícius';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Iron Maiden' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Iron Maiden';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'The Best of Beethoven' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'The Best of Beethoven';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Gene Krupa a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Gene Krupa';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Hip Hop/Rap ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Hip Hop/Rap' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont été embauchés avant le 1er janvier 2004 ? Donne leur prénom, leur nom et leur date d'embauche.",
+  "sql": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate < '2004-01-01' ORDER BY HireDate;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels artistes ont au moins 3 albums ? Donne le nom de l'artiste et le nombre d'albums.",
+  "sql": "SELECT Artist.Name, COUNT(*) AS nb FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId HAVING COUNT(*) >= 3 ORDER BY nb DESC, Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'No Clima' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'No Clima';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Calexico a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Calexico';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent plus de 6 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 360000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Easy Listening ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Easy Listening';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les employés de la base.",
+  "sql": "SELECT COUNT(*) FROM Employee;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre R&B/Soul ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'R&B/Soul' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Titãs a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Titãs';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Men At Work a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Men At Work';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Tyrant (Live)' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Tyrant (Live)';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Dublin ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Dublin' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'albums ont un titre contenant le mot 'Live' ?",
+  "sql": "SELECT COUNT(*) FROM Album WHERE Title LIKE '%Live%';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de employés y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Employee;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Iron Maiden a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'All That You Can't Leave Behind' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'All That You Can''t Leave Behind' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste R.E.M. a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'R.E.M.';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Great Performances - Barber's Adagio and Other Romantic Favorites for Strings' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Great Performances - Barber''s Adagio and Other Romantic Favorites for Strings';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Michelle Brooks.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Michelle' AND Customer.LastName = 'Brooks' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Tim Maia ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Tim Maia' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Olodum ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Olodum' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Heavy Metal ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Heavy Metal' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Shotgun Blues' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Shotgun Blues';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Tangents' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Tangents' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Comedy ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Comedy' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels clients ont dépensé plus de 40 au total ? Donne leur prénom, leur nom et le total.",
+  "sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS total FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId GROUP BY Customer.CustomerId HAVING SUM(Invoice.Total) > 40 ORDER BY total DESC, Customer.LastName;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 3 artistes dont les pistes ont été le plus vendues, en quantité ? Donne le nom de l'artiste et la quantité.",
+  "sql": "SELECT Artist.Name, SUM(InvoiceLine.Quantity) AS qte FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Artist.ArtistId ORDER BY qte DESC, Artist.Name LIMIT 3;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Combien de factures y a-t-il par pays de facturation ?",
+  "sql": "SELECT BillingCountry, COUNT(*) AS nb FROM Invoice GROUP BY BillingCountry ORDER BY nb DESC, BillingCountry;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 3 pays de facturation qui ont généré le plus de ventes ? Donne le pays et le total.",
+  "sql": "SELECT BillingCountry, SUM(Total) AS total_ventes FROM Invoice GROUP BY BillingCountry ORDER BY total_ventes DESC LIMIT 3;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Alternative ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Alternative' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Nothin' To Lose' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Nothin'' To Lose';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Heavy Metal ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Heavy Metal';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Aaron Goldberg ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aaron Goldberg' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste UB40 ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'UB40' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 2 genres qui ont le plus de pistes ? Donne le nom du genre et le nombre de pistes.",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb_pistes FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb_pistes DESC, Genre.Name LIMIT 2;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Classical 101 - Deep Cuts' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical 101 - Deep Cuts' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Shotgun Blues' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Shotgun Blues';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Pays-Bas.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Netherlands' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste David Coverdale ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'David Coverdale' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quel est le chiffre d'affaires total par année ?",
+  "sql": "SELECT strftime('%Y', InvoiceDate) AS annee, SUM(Total) AS chiffre_affaires FROM Invoice GROUP BY annee ORDER BY annee;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Isabelle Mercier.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Isabelle' AND Customer.LastName = 'Mercier' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Inde.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'India' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes n'ont pas de compositeur renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Composer IS NULL;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent moins de 3 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds < 180000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Joakim Johansson ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Joakim' AND Customer.LastName = 'Johansson';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Marvin Gaye ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Marvin Gaye' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quel est le montant moyen d'une facture par pays de facturation ?",
+  "sql": "SELECT BillingCountry, AVG(Total) AS moyenne FROM Invoice GROUP BY BillingCountry ORDER BY BillingCountry;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Michelle Brooks ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Michelle' AND Customer.LastName = 'Brooks';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Canada ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Canada';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés n'ont pas de supérieur hiérarchique ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Employee WHERE ReportsTo IS NULL;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Suède.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Sweden' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client František Wichterlová.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'František' AND Customer.LastName = 'Wichterlová' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les genres musicaux de la base.",
+  "sql": "SELECT COUNT(*) FROM Genre;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Combien de clients suit chaque conseiller ? Donne son prénom, son nom et le nombre de clients.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName, COUNT(*) AS nb_clients FROM Employee JOIN Customer ON Customer.SupportRepId = Employee.EmployeeId GROUP BY Employee.EmployeeId ORDER BY nb_clients DESC, Employee.LastName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Invoice;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont été embauchés après le 1er janvier 2004 ? Donne leur prénom, leur nom et leur date d'embauche.",
+  "sql": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate > '2004-01-01' ORDER BY HireDate;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Toquinho & Vinícius a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Toquinho & Vinícius';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont le titre 'IT Staff' ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Employee WHERE Title = 'IT Staff' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Virtual XI' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Virtual XI' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Maquinarama' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Maquinarama';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels pays comptent plus de 3 clients ? Donne le pays et le nombre de clients.",
+  "sql": "SELECT Country, COUNT(*) AS nb FROM Customer GROUP BY Country HAVING COUNT(*) > 3 ORDER BY nb DESC, Country;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre TV Shows ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'TV Shows';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de employés dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Employee;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Samba Makossa' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Samba Makossa';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Hot Rocks, 1964-1971 (Disc 1)' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Hot Rocks, 1964-1971 (Disc 1)';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Alternative ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Alternative';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Titãs a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Titãs';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelles sont les 3 playlists qui contiennent le plus de pistes ? Donne le nom de la playlist et le nombre de pistes.",
+  "sql": "SELECT Playlist.Name, COUNT(*) AS nb_pistes FROM Playlist JOIN PlaylistTrack ON PlaylistTrack.PlaylistId = Playlist.PlaylistId GROUP BY Playlist.PlaylistId ORDER BY nb_pistes DESC, Playlist.Name LIMIT 3;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Halifax ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Halifax' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Argentine.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Argentina' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent moins de 6 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds < 360000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Óculos' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Óculos';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Out Of Time' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Out Of Time';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Easy Listening ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Easy Listening' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Yo-Yo Ma a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Yo-Yo Ma';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Amy Winehouse a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Amy Winehouse';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 6 artistes qui ont le plus d'albums ? Donne le nom de l'artiste et le nombre d'albums.",
+  "sql": "SELECT Artist.Name, COUNT(*) AS nb_albums FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId ORDER BY nb_albums DESC, Artist.Name LIMIT 6;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Into The Light' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Into The Light';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les pistes de la base.",
+  "sql": "SELECT COUNT(*) FROM Track;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Yo-Yo Ma ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Yo-Yo Ma' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de types de médias y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM MediaType;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 301 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 301 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Bach: The Cello Suites' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Bach: The Cello Suites';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Live At Donington 1992 (Disc 2)' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Live At Donington 1992 (Disc 2)' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Sci Fi & Fantasy ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Sci Fi & Fantasy' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Opera ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Opera' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client František Wichterlová ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'František' AND Customer.LastName = 'Wichterlová';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Allemagne.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Germany' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste JET a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'JET';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le numéro et le total des factures dont le total est inférieur à 10.",
+  "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total < 10 ORDER BY InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Classical' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Soundtrack ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Soundtrack' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Blues ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Blues' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Maquinarama' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Maquinarama' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Hot Rocks, 1964-1971 (Disc 1)' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Hot Rocks, 1964-1971 (Disc 1)' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de lignes de facture y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM InvoiceLine;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Performance Review' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Performance Review';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Dijon ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Dijon' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'albums ont un titre contenant le mot 'Best' ?",
+  "sql": "SELECT COUNT(*) FROM Album WHERE Title LIKE '%Best%';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 12 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 12 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Jennifer Peterson.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Jennifer' AND Customer.LastName = 'Peterson' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Machine Head' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Machine Head';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients n'ont pas de numéro de fax renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Fax IS NULL;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont le titre 'IT Manager' ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Employee WHERE Title = 'IT Manager' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Opera ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Opera' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Diego Gutiérrez ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Diego' AND Customer.LastName = 'Gutiérrez';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Load' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Load' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Mountain View ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Mountain View' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Bossa Nova ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Bossa Nova' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent plus de 7 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 420000;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Best' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Best%' ORDER BY Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Flash' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Flash';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Metal ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Metal';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Gonzaguinha ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Gonzaguinha' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Music Videos' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Music Videos' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Berliner Philharmoniker, Claudio Abbado & Sabine Meyer a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Berliner Philharmoniker, Claudio Abbado & Sabine Meyer';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'albums ont un titre contenant le mot 'Rock' ?",
+  "sql": "SELECT COUNT(*) FROM Album WHERE Title LIKE '%Rock%';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent plus de 4 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 240000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Mark Taylor ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Mark' AND Customer.LastName = 'Taylor';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le numéro et le total des factures dont le total est inférieur à 5.",
+  "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total < 5 ORDER BY InvoiceId;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Hongrie.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Hungary' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Roger Norrington, London Classical Players ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Roger Norrington, London Classical Players' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Hannah Schneider.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Hannah' AND Customer.LastName = 'Schneider' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'The Best of Ed Motta' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'The Best of Ed Motta';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Santana Live' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Santana Live' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent moins de 7 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds < 420000;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Love' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Love%' ORDER BY Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le numéro et le total des factures dont le total est inférieur à 12.",
+  "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total < 12 ORDER BY InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'BBC Sessions [Disc 1] [Live]' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'BBC Sessions [Disc 1] [Live]';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Heavy Metal Classic' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Heavy Metal Classic';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Paris ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Paris' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures ont un total supérieur à 5 ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE Total > 5;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre TV Shows ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'TV Shows' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Compositores' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Compositores';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels pays comptent plus de 2 clients ? Donne le pays et le nombre de clients.",
+  "sql": "SELECT Country, COUNT(*) AS nb FROM Customer GROUP BY Country HAVING COUNT(*) > 2 ORDER BY nb DESC, Country;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Batalha Naval' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Batalha Naval';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Santana Live' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Santana Live';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Metal ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Metal' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Classical 101 - Next Steps' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical 101 - Next Steps' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Out Of Time' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Out Of Time' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Latin ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Latin' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Rock In Rio [CD2]' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Rock In Rio [CD2]';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Latin ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Latin' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les clients de la base.",
+  "sql": "SELECT COUNT(*) FROM Customer;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 2 pays de facturation qui ont généré le plus de ventes ? Donne le pays et le total.",
+  "sql": "SELECT BillingCountry, SUM(Total) AS total_ventes FROM Invoice GROUP BY BillingCountry ORDER BY total_ventes DESC LIMIT 2;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Mellowship Slinky In B Major' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Mellowship Slinky In B Major';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Audioslave a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 4 pays de facturation qui ont généré le plus de ventes ? Donne le pays et le total.",
+  "sql": "SELECT BillingCountry, SUM(Total) AS total_ventes FROM Invoice GROUP BY BillingCountry ORDER BY total_ventes DESC LIMIT 4;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Soundtrack ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Soundtrack';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste London Symphony Orchestra & Sir Charles Mackerras a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'London Symphony Orchestra & Sir Charles Mackerras';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Academy of St. Martin in the Fields, Sir Neville Marriner & Thurston Dart' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Calexico a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Calexico';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Pop ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Pop' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients n'ont pas d'état ou de région renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE State IS NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Sci Fi & Fantasy ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Sci Fi & Fantasy';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Foo Fighters ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Foo Fighters' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Roger Norrington, London Classical Players a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Roger Norrington, London Classical Players';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste R.E.M. a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'R.E.M.';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Gran Circo' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Gran Circo';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Audioslave a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'BackBeat Soundtrack' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'BackBeat Soundtrack' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Luis Rojas ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Luis' AND Customer.LastName = 'Rojas';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Merry Christmas' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Merry Christmas';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Heavy Metal Classic' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Heavy Metal Classic' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Aerosmith a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aerosmith';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste JET ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'JET' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Crack Hitler' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Crack Hitler';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Aerosmith a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aerosmith';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Vienne ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Vienne' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Yo-Yo Ma ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Yo-Yo Ma' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Morning Dance' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Morning Dance';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Aerosmith ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aerosmith' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les factures de la base.",
+  "sql": "SELECT COUNT(*) FROM Invoice;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Heart Of Soul' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Heart Of Soul';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 3 genres qui ont le plus de pistes ? Donne le nom du genre et le nombre de pistes.",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb_pistes FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb_pistes DESC, Genre.Name LIMIT 3;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 4 genres qui ont le plus de pistes ? Donne le nom du genre et le nombre de pistes.",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb_pistes FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb_pistes DESC, Genre.Name LIMIT 4;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Mellowship Slinky In B Major' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Mellowship Slinky In B Major';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Tim Maia a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Tim Maia';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Sweet Child O' Mine' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Sweet Child O'' Mine';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Temple of the Dog' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Temple of the Dog';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Portugal.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Portugal' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'BBC Sessions [Disc 1] [Live]' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'BBC Sessions [Disc 1] [Live]' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont un état ou une région renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE State IS NOT NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste The Office ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'The Office' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Göteborgs Symfoniker & Neeme Järvi ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Göteborgs Symfoniker & Neeme Järvi' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Pologne.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Poland' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Carmina Burana: O Fortuna' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Carmina Burana: O Fortuna';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Hip Hop/Rap ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Hip Hop/Rap';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Drama ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Drama' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Die Die My Darling' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Die Die My Darling';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Men At Work ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Men At Work' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels clients ont dépensé plus de 42 au total ? Donne leur prénom, leur nom et le total.",
+  "sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS total FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId GROUP BY Customer.CustomerId HAVING SUM(Invoice.Total) > 42 ORDER BY total DESC, Customer.LastName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Joakim Johansson.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Joakim' AND Customer.LastName = 'Johansson' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Drama ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Drama' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'On-The-Go 1' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'On-The-Go 1' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Iron Maiden a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Master Of Puppets' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Master Of Puppets' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Gene Krupa ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Gene Krupa' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Revolta Olodum' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Revolta Olodum';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Amy Winehouse ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Amy Winehouse' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Master Of Puppets' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Master Of Puppets';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de genres musicaux y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Genre;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Rock' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Rock%' ORDER BY Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Hongrie ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Hungary';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Black Album' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Black Album' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 398 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 398 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Soundtrack ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Soundtrack' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Espagne.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Spain' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Danemark ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Denmark';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 64 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 64 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Gustav Mahler ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Gustav Mahler' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre World ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'World' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Beethoven Piano Sonatas: Moonlight & Pastorale' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Beethoven Piano Sonatas: Moonlight & Pastorale';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste English Concert & Trevor Pinnock ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'English Concert & Trevor Pinnock' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont une société renseignée ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Company IS NOT NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Hugh O'Reilly.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Hugh' AND Customer.LastName = 'O''Reilly' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Electronica/Dance ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Electronica/Dance' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Suède ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Sweden';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Van Halen a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Van Halen';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Classical 101 - Next Steps' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical 101 - Next Steps';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients n'ont pas de code postal renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE PostalCode IS NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Classical' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Merry Christmas' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Merry Christmas';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Elis Regina-Minha História' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Elis Regina-Minha História' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Rock In Rio [CD1]' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Rock In Rio [CD1]';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 3 artistes qui ont le plus d'albums ? Donne le nom de l'artiste et le nombre d'albums.",
+  "sql": "SELECT Artist.Name, COUNT(*) AS nb_albums FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId ORDER BY nb_albums DESC, Artist.Name LIMIT 3;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures ont un total supérieur à 8 ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE Total > 8;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelles sont les 5 playlists qui contiennent le plus de pistes ? Donne le nom de la playlist et le nombre de pistes.",
+  "sql": "SELECT Playlist.Name, COUNT(*) AS nb_pistes FROM Playlist JOIN PlaylistTrack ON PlaylistTrack.PlaylistId = Playlist.PlaylistId GROUP BY Playlist.PlaylistId ORDER BY nb_pistes DESC, Playlist.Name LIMIT 5;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom du manager de Steve Johnson ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Steve' AND Emp.LastName = 'Johnson';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'albums ont un titre contenant le mot 'Collection' ?",
+  "sql": "SELECT COUNT(*) FROM Album WHERE Title LIKE '%Collection%';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Rock ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Rock' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Raul Seixas ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Raul Seixas' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Berliner Philharmoniker, Claudio Abbado & Sabine Meyer ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Berliner Philharmoniker, Claudio Abbado & Sabine Meyer' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures n'ont pas d'état de facturation renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE BillingState IS NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Beyond Good And Evil' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Beyond Good And Evil' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Deixa Entrar' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Deixa Entrar';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Os Mutantes ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Os Mutantes' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist '90’s Music' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = '90’s Music';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom du manager de Laura Callahan ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Laura' AND Emp.LastName = 'Callahan';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste London Symphony Orchestra & Sir Charles Mackerras ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'London Symphony Orchestra & Sir Charles Mackerras' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'In Through The Out Door' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'In Through The Out Door';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'The Best Of Billy Cobham' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'The Best Of Billy Cobham' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de types de médias dans la base ?",
+  "sql": "SELECT COUNT(*) FROM MediaType;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Autriche.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Austria' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les albums de la base.",
+  "sql": "SELECT COUNT(*) FROM Album;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Luciano Pavarotti ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Luciano Pavarotti' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Live At Donington 1992 (Disc 2)' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Live At Donington 1992 (Disc 2)';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist '90’s Music' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = '90’s Music' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures ont un total supérieur à 12 ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE Total > 12;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Santiago ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Santiago' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent plus de 2 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 120000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Iron Maiden ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Iron Maiden' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Classical ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Classical' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de lignes de facture dans la base ?",
+  "sql": "SELECT COUNT(*) FROM InvoiceLine;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Aaron Goldberg a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aaron Goldberg';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Alternative ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Alternative' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels clients ont dépensé plus de 44 au total ? Donne leur prénom, leur nom et le total.",
+  "sql": "SELECT Customer.FirstName, Customer.LastName, SUM(Invoice.Total) AS total FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId GROUP BY Customer.CustomerId HAVING SUM(Invoice.Total) > 44 ORDER BY total DESC, Customer.LastName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Australie.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Australia' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Warsaw ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Warsaw' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Coda' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Coda';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Use Your Illusion II' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Use Your Illusion II';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Luis Rojas.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Luis' AND Customer.LastName = 'Rojas' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Latin ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Latin';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Van Halen a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Van Halen';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Symphony' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Symphony%' ORDER BY Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Luciano Pavarotti a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Luciano Pavarotti';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste JET a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'JET';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 5 genres qui ont le plus de pistes ? Donne le nom du genre et le nombre de pistes.",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb_pistes FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb_pistes DESC, Genre.Name LIMIT 5;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Norvège.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Norway' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Portugal ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Portugal';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Easy Listening ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Easy Listening' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent plus de 3 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds > 180000;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Pays-Bas ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Netherlands';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Rock And Roll ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock And Roll';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom du manager de Jane Peacock ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Jane' AND Emp.LastName = 'Peacock';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Bossa Nova ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Bossa Nova' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Ride The Lightning' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Ride The Lightning';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Foo Fighters a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Foo Fighters';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Victor Stevens.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Victor' AND Customer.LastName = 'Stevens' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 27 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 27 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Comedy ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Comedy' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Luciano Pavarotti a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Luciano Pavarotti';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Amy Winehouse a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Amy Winehouse';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Redmond ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Redmond' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes figurent dans la playlist 'Brazilian Music' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN PlaylistTrack ON Track.TrackId = PlaylistTrack.TrackId JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Brazilian Music' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste London Symphony Orchestra & Sir Charles Mackerras a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'London Symphony Orchestra & Sir Charles Mackerras';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Rock And Roll ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Rock And Roll' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Blues ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Blues';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Mezmerize' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Mezmerize';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Classical 101 - Deep Cuts' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Classical 101 - Deep Cuts';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Frank Harris.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Frank' AND Customer.LastName = 'Harris' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Alternative & Punk ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Alternative & Punk';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Italie ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Italy';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Bjørn Hansen ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Bjørn' AND Customer.LastName = 'Hansen';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Rock And Roll ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock And Roll' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de pistes dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays République tchèque ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Czech Republic';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Pop ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Pop' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Maquinarama' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Maquinarama';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien d'albums l'artiste Foo Fighters a-t-il sortis ?",
+  "sql": "SELECT COUNT(*) FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Foo Fighters';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste '51st Anniversary' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = '51st Anniversary';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Gene Krupa a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Gene Krupa';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Classical ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Classical' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée moyenne des pistes par type de média, en minutes ?",
+  "sql": "SELECT MediaType.Name, AVG(Track.Milliseconds) / 60000.0 AS minutes FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId GROUP BY MediaType.MediaTypeId ORDER BY MediaType.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Science Fiction ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Science Fiction' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'albums ont un titre contenant le mot 'Love' ?",
+  "sql": "SELECT COUNT(*) FROM Album WHERE Title LIKE '%Love%';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Montréal ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Montréal' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Calexico ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Calexico' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Ladislav Kovács.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Ladislav' AND Customer.LastName = 'Kovács' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Jennifer Peterson ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Jennifer' AND Customer.LastName = 'Peterson';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Rock ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Beyond Good And Evil' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Beyond Good And Evil';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Electronica/Dance ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Electronica/Dance';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Pop ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Pop';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Compte les types de médias de la base.",
+  "sql": "SELECT COUNT(*) FROM MediaType;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes ont été achetées dans la facture numéro 150 ?",
+  "sql": "SELECT Track.Name FROM Track JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId WHERE InvoiceLine.InvoiceId = 150 ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre TV Shows ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'TV Shows' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom du manager de Robert King ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Robert' AND Emp.LastName = 'King';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Manoj Pareek ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Manoj' AND Customer.LastName = 'Pareek';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le supérieur hiérarchique de Laura Callahan ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Laura' AND Emp.LastName = 'Callahan';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Quadrant' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Quadrant';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Copenhagen ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Copenhagen' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Djavan ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Djavan' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Alternative & Punk ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Alternative & Punk' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels pays comptent plus de 4 clients ? Donne le pays et le nombre de clients.",
+  "sql": "SELECT Country, COUNT(*) AS nb FROM Customer GROUP BY Country HAVING COUNT(*) > 4 ORDER BY nb DESC, Country;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures ont un état de facturation renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE BillingState IS NOT NULL;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Finlande ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Finland';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Cidade Negra - Hits' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Cidade Negra - Hits';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'The Hard Part' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'The Hard Part';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de factures ont un total supérieur à 10 ?",
+  "sql": "SELECT COUNT(*) FROM Invoice WHERE Total > 10;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Wyatt Girard.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Wyatt' AND Customer.LastName = 'Girard' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Prokofiev: Symphony No.1' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Prokofiev: Symphony No.1';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Meus Momentos' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Meus Momentos';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Rock ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Rock';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Brazilian Music' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Brazilian Music';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Sci Fi & Fantasy ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Sci Fi & Fantasy' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Gustav Mahler a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Gustav Mahler';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Breadfan' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Breadfan';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Edward Francis.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Edward' AND Customer.LastName = 'Francis' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Niklas Schröder ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Niklas' AND Customer.LastName = 'Schröder';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Combien de pistes y a-t-il pour chaque type de média ?",
+  "sql": "SELECT MediaType.Name, COUNT(*) AS nb FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId GROUP BY MediaType.MediaTypeId ORDER BY MediaType.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont le titre 'General Manager' ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Employee WHERE Title = 'General Manager' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Berliner Philharmoniker, Claudio Abbado & Sabine Meyer a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Berliner Philharmoniker, Claudio Abbado & Sabine Meyer';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Steal Away (The Night)' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Steal Away (The Night)';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le numéro et le total des factures dont le total est inférieur à 8.",
+  "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total < 8 ORDER BY InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Walking Into Clarksdale' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Walking Into Clarksdale';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre World ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'World';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Kathy Chase ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Kathy' AND Customer.LastName = 'Chase';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Comedy ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Comedy';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Se Liga' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Se Liga';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Audioslave ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Audioslave' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Brave New World' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Brave New World';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 3 genres les plus vendus, en quantité ? Donne le nom du genre et la quantité vendue.",
+  "sql": "SELECT Genre.Name, SUM(InvoiceLine.Quantity) AS qte FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY qte DESC, Genre.Name LIMIT 3;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Roger Norrington, London Classical Players a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Roger Norrington, London Classical Players';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de albums dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Album;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste R.E.M. ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'R.E.M.' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 4 genres les plus vendus, en quantité ? Donne le nom du genre et la quantité vendue.",
+  "sql": "SELECT Genre.Name, SUM(InvoiceLine.Quantity) AS qte FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY qte DESC, Genre.Name LIMIT 4;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Accept ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Accept' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Led Zeppelin III' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Led Zeppelin III' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Combien de ventes (lignes de facture) y a-t-il par genre ?",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY nb DESC, Genre.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel artiste a sorti l'album 'Diver Down' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId WHERE Album.Title = 'Diver Down';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Ty Cobb' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Ty Cobb';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste 'Swedish Schnapps' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = 'Swedish Schnapps';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le numéro et le total des factures dont le total est inférieur à 15.",
+  "sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total < 15 ORDER BY InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Men At Work ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Men At Work' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Inde ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'India';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de genres musicaux dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Genre;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le nom de l'artiste de la piste '51st Anniversary' ?",
+  "sql": "SELECT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId WHERE Track.Name = '51st Anniversary';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre R&B/Soul ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'R&B/Soul' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Argentine ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Argentina';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'As Pegadas Do Amor' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'As Pegadas Do Amor';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 5 genres les plus vendus, en quantité ? Donne le nom du genre et la quantité vendue.",
+  "sql": "SELECT Genre.Name, SUM(InvoiceLine.Quantity) AS qte FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY qte DESC, Genre.Name LIMIT 5;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Virtual XI' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Virtual XI';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Danemark.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Denmark' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Love Removal Machine' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Love Removal Machine';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'BBC Sessions [Disc 1] [Live]' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'BBC Sessions [Disc 1] [Live]';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Emanuel Ax, Eugene Ormandy & Philadelphia Orchestra ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Emanuel Ax, Eugene Ormandy & Philadelphia Orchestra' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes ont un compositeur renseigné ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Composer IS NOT NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Batalha Naval' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Batalha Naval';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent moins de 4 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds < 240000;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Rock In Rio [CD1]' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Rock In Rio [CD1]' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Johannes Van der Berg.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Johannes' AND Customer.LastName = 'Van der Berg' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Performance Review' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Performance Review';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Live' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Live%' ORDER BY Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Brussels ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Brussels' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Norvège ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Norway';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le supérieur hiérarchique de Steve Johnson ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Steve' AND Emp.LastName = 'Johnson';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'On-The-Go 1' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'On-The-Go 1';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Led Zeppelin III' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Led Zeppelin III';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Belgique ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Belgium';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Italie.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Italy' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Heavy Metal ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Heavy Metal' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Electronica/Dance ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Electronica/Dance' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Science Fiction ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Science Fiction';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Australie ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Australia';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 6 genres qui ont le plus de pistes ? Donne le nom du genre et le nombre de pistes.",
+  "sql": "SELECT Genre.Name, COUNT(*) AS nb_pistes FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId GROUP BY Genre.GenreId ORDER BY nb_pistes DESC, Genre.Name LIMIT 6;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Into The Light' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Into The Light' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'BackBeat Soundtrack' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'BackBeat Soundtrack';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelles sont les 2 playlists qui contiennent le plus de pistes ? Donne le nom de la playlist et le nombre de pistes.",
+  "sql": "SELECT Playlist.Name, COUNT(*) AS nb_pistes FROM Playlist JOIN PlaylistTrack ON PlaylistTrack.PlaylistId = Playlist.PlaylistId GROUP BY Playlist.PlaylistId ORDER BY nb_pistes DESC, Playlist.Name LIMIT 2;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Men At Work a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Men At Work';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Tangents' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Tangents';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quelle est la durée totale, en minutes, de l'album 'Quanta Gente Veio ver--Bônus De Carnaval' ?",
+  "sql": "SELECT SUM(Track.Milliseconds) / 60000.0 AS minutes FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Quanta Gente Veio ver--Bônus De Carnaval';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Irlande ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Ireland';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Irlande.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Ireland' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien d'employés ont un supérieur hiérarchique ?",
+  "sql": "SELECT COUNT(*) FROM Employee WHERE ReportsTo IS NOT NULL;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'Black Album' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Black Album';"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quel est le chiffre d'affaires par genre ? Donne le nom du genre et le total.",
+  "sql": "SELECT Genre.Name, SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) AS total FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId JOIN InvoiceLine ON InvoiceLine.TrackId = Track.TrackId GROUP BY Genre.GenreId ORDER BY total DESC, Genre.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le type de média de la piste 'Gran Circo' ?",
+  "sql": "SELECT MediaType.Name FROM MediaType JOIN Track ON Track.MediaTypeId = MediaType.MediaTypeId WHERE Track.Name = 'Gran Circo';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quel est le genre de la piste 'Dead And Bloated' ?",
+  "sql": "SELECT Genre.Name FROM Genre JOIN Track ON Track.GenreId = Genre.GenreId WHERE Track.Name = 'Dead And Bloated';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à New York ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'New York' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'The Best Of Billy Cobham' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'The Best Of Billy Cobham';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Mark Philips ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Mark' AND Customer.LastName = 'Philips';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Richard Cunningham ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Richard' AND Customer.LastName = 'Cunningham';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes la playlist 'Music Videos' contient-elle ?",
+  "sql": "SELECT COUNT(*) FROM PlaylistTrack JOIN Playlist ON Playlist.PlaylistId = PlaylistTrack.PlaylistId WHERE Playlist.Name = 'Music Videos';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes durent moins de 2 minutes ?",
+  "sql": "SELECT COUNT(*) FROM Track WHERE Milliseconds < 120000;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels sont les 5 artistes qui ont le plus d'albums ? Donne le nom de l'artiste et le nombre d'albums.",
+  "sql": "SELECT Artist.Name, COUNT(*) AS nb_albums FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId ORDER BY nb_albums DESC, Artist.Name LIMIT 5;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels albums ont un titre contenant le mot 'Collection' ?",
+  "sql": "SELECT Title FROM Album WHERE Title LIKE '%Collection%' ORDER BY Title;"
+ },
+ {
+  "niveau": "agrégat",
+  "question": "Quels artistes ont au moins 4 albums ? Donne le nom de l'artiste et le nombre d'albums.",
+  "sql": "SELECT Artist.Name, COUNT(*) AS nb FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId GROUP BY Artist.ArtistId HAVING COUNT(*) >= 4 ORDER BY nb DESC, Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels artistes ont au moins une piste du genre Hip Hop/Rap ?",
+  "sql": "SELECT DISTINCT Artist.Name FROM Artist JOIN Album ON Album.ArtistId = Artist.ArtistId JOIN Track ON Track.AlbumId = Album.AlbumId JOIN Genre ON Genre.GenreId = Track.GenreId WHERE Genre.Name = 'Hip Hop/Rap' ORDER BY Artist.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Aaron Goldberg a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Aaron Goldberg';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à Stuttgart ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'Stuttgart' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Mark Philips.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Mark' AND Customer.LastName = 'Philips' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels clients ont acheté au moins une piste de l'artiste Foo Fighters ? Donne leur prénom et leur nom.",
+  "sql": "SELECT DISTINCT Customer.FirstName, Customer.LastName FROM Customer JOIN Invoice ON Invoice.CustomerId = Customer.CustomerId JOIN InvoiceLine ON InvoiceLine.InvoiceId = Invoice.InvoiceId JOIN Track ON Track.TrackId = InvoiceLine.TrackId JOIN Album ON Album.AlbumId = Track.AlbumId JOIN Artist ON Artist.ArtistId = Album.ArtistId WHERE Artist.Name = 'Foo Fighters' ORDER BY Customer.LastName, Customer.FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes l'artiste Tim Maia a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Tim Maia';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de factures dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Invoice;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Chili.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Chile' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le supérieur hiérarchique de Jane Peacock ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Jane' AND Emp.LastName = 'Peacock';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Belgique.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Belgium' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Bossa Nova ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Bossa Nova';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes appartiennent au genre Classical ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Classical';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est République tchèque.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Czech Republic' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de pistes y a-t-il dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Track;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont le titre 'Sales Manager' ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Employee WHERE Title = 'Sales Manager' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le supérieur hiérarchique de Margaret Park ? Donne son prénom et son nom.",
+  "sql": "SELECT Manager.FirstName, Manager.LastName FROM Employee AS Emp JOIN Employee AS Manager ON Emp.ReportsTo = Manager.EmployeeId WHERE Emp.FirstName = 'Margaret' AND Emp.LastName = 'Park';"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont été embauchés après le 1er janvier 2002 ? Donne leur prénom, leur nom et leur date d'embauche.",
+  "sql": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate > '2002-01-01' ORDER BY HireDate;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Qui est le conseiller du client Ladislav Kovács ? Donne son prénom et son nom.",
+  "sql": "SELECT Employee.FirstName, Employee.LastName FROM Customer JOIN Employee ON Customer.SupportRepId = Employee.EmployeeId WHERE Customer.FirstName = 'Ladislav' AND Customer.LastName = 'Kovács';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes appartiennent au genre Metal ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name = 'Metal' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quel est le nombre de clients dans la base ?",
+  "sql": "SELECT COUNT(*) FROM Customer;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quels sont les titres des albums de l'artiste Van Halen ?",
+  "sql": "SELECT Album.Title FROM Album JOIN Artist ON Album.ArtistId = Artist.ArtistId WHERE Artist.Name = 'Van Halen' ORDER BY Album.Title;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Donne le prénom et le nom des clients dont le pays est Canada.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE Country = 'Canada' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels employés ont été embauchés avant le 1er janvier 2003 ? Donne leur prénom, leur nom et leur date d'embauche.",
+  "sql": "SELECT FirstName, LastName, HireDate FROM Employee WHERE HireDate < '2003-01-01' ORDER BY HireDate;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Quels clients habitent à São Paulo ? Donne leur prénom et leur nom.",
+  "sql": "SELECT FirstName, LastName FROM Customer WHERE City = 'São Paulo' ORDER BY LastName, FirstName;"
+ },
+ {
+  "niveau": "simple",
+  "question": "Combien de clients ont pour pays Espagne ?",
+  "sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Spain';"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Quelles pistes contient l'album 'Brave New World' ?",
+  "sql": "SELECT Track.Name FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'Brave New World' ORDER BY Track.Name;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Donne le numéro et le total de chacune des factures du client Terhi Hämäläinen.",
+  "sql": "SELECT Invoice.InvoiceId, Invoice.Total FROM Invoice JOIN Customer ON Invoice.CustomerId = Customer.CustomerId WHERE Customer.FirstName = 'Terhi' AND Customer.LastName = 'Hämäläinen' ORDER BY Invoice.InvoiceId;"
+ },
+ {
+  "niveau": "jointure",
+  "question": "Combien de pistes contient l'album 'All That You Can't Leave Behind' ?",
+  "sql": "SELECT COUNT(*) FROM Track JOIN Album ON Track.AlbumId = Album.AlbumId WHERE Album.Title = 'All That You Can''t Leave Behind';"
+ }
+]

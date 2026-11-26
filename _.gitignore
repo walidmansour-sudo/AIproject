@@ -1,4 +1,83 @@
-__pycache__/
+# =====================================================================
+#  .gitignore : Text-to-SQL sur Chinook
+# =====================================================================
+
+# --- Secrets : NE JAMAIS les envoyer sur GitHub --------------------------
+# (clé GROQ_API_KEY, fichiers d'environnement, secrets Streamlit)
+.env
+.env.*
+*.env
 .streamlit/secrets.toml
-*.pyc
+secrets.toml
+*.key
+*.pem
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environnements virtuels -------------------------------------------------
 .venv/
+venv/
+env/
+ENV/
+
+# --- Éditeurs et systèmes d'exploitation ---------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Notebooks -----------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Sorties de test (mode --mock : faux modèle, sans valeur scientifique) -------
+results_*_mock.json
+rapport_mock.md
+comparaison_mock.png
+
+# --- Anciens résultats de développement ------------------------------------------
+results.json
+
+# --- Journaux et fichiers temporaires ----------------------------------------------
+*.log
+*.tmp
+*.bak
+logs/
+
+# --- Fine-tuning : fichiers lourds générés à l'entraînement (à ne pas versionner) --
+# (les fichiers train_pairs.json et val_pairs.json, eux, SONT versionnés)
+checkpoints/
+outputs/
+runs/
+wandb/
+lora_adapter/
+adapters/
+merged_model/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+Modelfile.local
+
+# --- À GARDER dans le dépôt (ne pas ignorer) ---------------------------------------
+# data/chinook.sqlite        (1 Mo, nécessaire au déploiement Streamlit)
+# questions.json             (les 40 questions de test)
+# results_<config>.json      (résultats réels, lus par l'application et par report.py)
+# rapport.md, comparaison.png (rapport et graphique générés par report.py)
