@@ -18,7 +18,7 @@ class UnsafeSQLError(ValueError):
 def clean_sql(raw: str) -> str:
     """Extrait le SQL d'une réponse de LLM : retire les balises ```sql, le texte autour,
     garde la première instruction et la met en forme."""
-    text = raw.strip()
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL | re.IGNORECASE).strip()
     fence = re.search(r"```(?:sql|sqlite)?\s*(.*?)```", text, flags=re.DOTALL | re.IGNORECASE)
     if fence:
         text = fence.group(1).strip()

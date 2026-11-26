@@ -8,17 +8,31 @@ from db import extract_schema, get_connection
 from guard import UnsafeSQLError, safe_sql
 
 MODEL = "qwen2.5-coder:7b"   # modèle ollama local (commande : ollama list)
-GROQ_DEFAULT_MODEL = "llama-3.3-70b-versatile"   # modèle du service en ligne ; changeable via GROQ_MODEL
-# Les noms de modèles gratuits changent souvent : voir https://console.groq.com/docs/models
+# --- Service en ligne : n'importe quelle API compatible OpenAI (Groq, Google Gemini, OpenRouter, Mistral...) ---
+# Réglages (variables d'environnement ou « Secrets » de Streamlit) :
+#   LLM_API_KEY   clé de l'API                      (obligatoire pour activer le mode en ligne)
+#   LLM_BASE_URL  adresse de l'API                  (défaut : Groq)
+#   LLM_MODEL     nom du modèle chez ce fournisseur (défaut : llama-3.3-70b-versatile)
+# Les anciens noms GROQ_API_KEY / GROQ_MODEL restent acceptés.
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_API_MODEL = "llama-3.3-70b-versatile"
+
+
+def _api_settings():
+    key = os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY")
+    base = (os.environ.get("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    model = os.environ.get("LLM_MODEL") or os.environ.get("GROQ_MODEL") or DEFAULT_API_MODEL
+    return key, base, model
 
 
 def provider() -> str:
-    """'groq' si une clé GROQ_API_KEY est définie (site en ligne), sinon 'ollama' (local)."""
-    return "groq" if os.environ.get("GROQ_API_KEY") else "ollama"
+    """'api' si une clé d'API est définie (site en ligne), sinon 'ollama' (local)."""
+    return "api" if _api_settings()[0] else "ollama"
 
 
 def active_model_name() -> str:
-    return os.environ.get("GROQ_MODEL", GROQ_DEFAULT_MODEL) if provider() == "groq" else MODEL
+    return _api_settings()[2] if provider() == "api" else MODEL
+
 
 SYSTEM_PROMPT = """Tu es un expert SQLite. Tu traduis des questions en français en requêtes SQL.
 Règles :
@@ -52,26 +66,33 @@ def build_messages(schema: str, question: str, examples=None, previous_sql=None,
     return messages
 
 
-def _call_groq(messages, model=None) -> str:
-    """Appel du service en ligne (API compatible OpenAI), sans dépendance supplémentaire."""
-    body = json.dumps({"model": model or active_model_name(), "messages": messages,
-                       "temperature": 0, "seed": 42}).encode()
+def _call_api(messages, model=None) -> str:
+    """Appel d'une API compatible OpenAI, sans dépendance supplémentaire."""
+    key, base, default_model = _api_settings()
+    payload = {"model": model or default_model, "messages": messages, "temperature": 0}
+    if "groq.com" in base:
+        payload["seed"] = 42   # reproductibilité (ce paramètre n'est pas accepté partout)
     req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions", data=body,
-        headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}",
-                 "Content-Type": "application/json", "User-Agent": "text2sql-chinook/1.0"})
+        f"{base}/chat/completions", data=json.dumps(payload).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                 "User-Agent": "text2sql-chinook/1.0"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)["choices"][0]["message"]["content"]
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.load(r)
+        return data["choices"][0]["message"]["content"] or ""
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Le service de génération a répondu {e.code} : {e.read().decode()[:300]}") from e
+        raise RuntimeError(f"Le service de génération a répondu {e.code} : {e.read().decode(errors='replace')[:300]}") from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Service injoignable ({e.reason}). Vérifie LLM_BASE_URL et ta connexion.") from e
+    except (KeyError, IndexError, ValueError) as e:
+        raise RuntimeError(f"Réponse inattendue du service de génération : {e}") from e
 
 
 def call_llm(messages, model: str = None) -> str:
     """Envoie la conversation au modèle (température 0 : résultats reproductibles).
-    En ligne (GROQ_API_KEY défini) : Groq. En local : ollama."""
-    if provider() == "groq":
-        return _call_groq(messages, model)
+    En ligne (LLM_API_KEY défini) : API compatible OpenAI. En local : ollama."""
+    if provider() == "api":
+        return _call_api(messages, model)
     import ollama  # import ici : le reste du projet reste utilisable (mode --mock) sans ollama
     response = ollama.chat(
         model=model or MODEL,

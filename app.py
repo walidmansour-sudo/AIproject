@@ -19,12 +19,12 @@ HERE = Path(__file__).parent
 st.set_page_config(page_title="Text-to-SQL Chinook", page_icon="🎵", layout="centered")
 
 try:  # en ligne : la clé de l'API est dans les « Secrets » de Streamlit (jamais dans le code)
-    for _k in ("GROQ_API_KEY", "GROQ_MODEL"):
+    for _k in ("LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL", "GROQ_API_KEY", "GROQ_MODEL"):
         if _k in st.secrets:
             os.environ.setdefault(_k, str(st.secrets[_k]))
 except Exception:
     pass  # en local, il n'y a pas de fichier de secrets
-CLOUD = provider() == "groq"
+CLOUD = provider() == "api"
 MAX_QUESTIONS = 15  # limite par visiteur en ligne, pour protéger le quota gratuit
 SUGGESTIONS = [
     "Combien d'artistes y a-t-il dans la base ?",

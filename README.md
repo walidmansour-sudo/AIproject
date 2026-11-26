@@ -39,14 +39,14 @@ Projet de validation, **sujet 8 : Questions en français vers requêtes SQL (Tex
 
 | Domaine | Ce que fait le projet |
 |---|---|
-| **Génération** | Traduit une question en français en requête SQLite avec un modèle de langage (`qwen2.5-coder:7b` via Ollama en local, ou un modèle en ligne via Groq). |
+| **Génération** | Traduit une question en français en requête SQLite avec un modèle de langage (`qwen2.5-coder:7b` via Ollama en local, ou un modèle en ligne via une API compatible OpenAI : Gemini, OpenRouter, Groq…). |
 | **Sécurité** | Base ouverte en **lecture seule** ; seule une instruction `SELECT` est acceptée (analyse avec `sqlparse`) ; délai maximal de 10 s par requête. |
 | **Auto-correction** | Si la requête est refusée ou échoue, le message d'erreur est renvoyé au modèle, qui propose une version corrigée (**2 corrections maximum**). |
 | **Few-shot** | 3 exemples (un par niveau de difficulté) ajoutés au prompt. |
 | **Évaluation** | 40 questions avec requête de référence ; **exactitude d'exécution** (le résultat obtenu est comparé à celui de la référence avec pandas) ; 4 configurations comparées. |
 | **Rapport** | Tableaux par niveau de difficulté, catégories d'erreurs, liste des échecs, graphique (`report.py`). |
 | **Interface** | Application Streamlit **en mode conversation** : tableau de résultats, SQL générée, graphique automatique, historique des corrections, comparaison avec la référence. |
-| **Déploiement** | Mode en ligne gratuit (Streamlit Community Cloud + Groq), avec limite de questions par visiteur. |
+| **Déploiement** | Mode en ligne gratuit (Streamlit Community Cloud + API de modèle hébergé), avec limite de questions par visiteur. |
 | **Qualité** | 45 tests automatiques, exécutables **sans modèle**. |
 | **Fine-tuning** | Jeu de 506 paires question/SQL vérifiées par exécution, prêt pour un entraînement (voir [section 11](#11-fine-tuning-en-préparation)). |
 
@@ -57,7 +57,7 @@ Projet de validation, **sujet 8 : Questions en français vers requêtes SQL (Tex
 ```mermaid
 flowchart LR
     A["Question en français"] --> B["Prompt<br/>règles + schéma + exemples"]
-    B --> C["Modèle de langage<br/>Ollama (local) ou Groq (en ligne)"]
+    B --> C["Modèle de langage<br/>Ollama (local) ou API en ligne"]
     C --> D{"Garde SELECT-only<br/>(sqlparse)"}
     D -- "refusée" --> F["Message d'erreur<br/>renvoyé au modèle"]
     D -- "valide" --> E["Exécution SQLite<br/>lecture seule, 10 s max"]
@@ -85,7 +85,7 @@ flowchart LR
 ├── app.py                    # Interface Streamlit (conversation)
 ├── db.py                     # Connexion lecture seule + extraction du schéma
 ├── guard.py                  # Nettoyage du SQL + garde SELECT-only
-├── generator.py              # Prompt + appel au modèle (Ollama local ou Groq en ligne)
+├── generator.py              # Prompt + appel au modèle (Ollama local ou API en ligne)
 ├── pipeline.py               # Génération + exécution + boucle de correction
 ├── executor.py               # Exécution avec délai maximal + comparaison des résultats
 ├── examples.py               # Les 3 exemples few-shot
@@ -119,7 +119,7 @@ flowchart LR
 
 - **Python 3.10 ou plus récent**
 - Pour utiliser le modèle **en local** : [Ollama](https://ollama.com/download) et environ **8 Go de RAM** (16 Go confortable) + 5 Go de disque pour le modèle de 7 milliards de paramètres
-- Pour la version **en ligne** : un compte GitHub et une clé gratuite Groq (voir [section 10](#10-mettre-lapplication-en-ligne-gratuit))
+- Pour la version **en ligne** : un compte GitHub et une clé d'API gratuite d'un fournisseur compatible OpenAI (voir [section 10](#10-mettre-lapplication-en-ligne-gratuit))
 
 ### 4.1 Récupérer le projet et installer les dépendances
 
@@ -371,7 +371,7 @@ Pour régénérer cette analyse : `python report.py` puis `python show_failures.
 | Base en **lecture seule** | `db.py` | `sqlite3.connect("file:…?mode=ro", uri=True)` : toute écriture lève une erreur, même si le garde était contourné |
 | Garde **SELECT-only** | `guard.py` | une seule instruction ; type `SELECT` ; mots-clés interdits même imbriqués (`INSERT`, `UPDATE`, `DELETE`, `DROP`, `ALTER`, `CREATE`, `REPLACE`, `TRUNCATE`, `ATTACH`, `DETACH`, `PRAGMA`, `VACUUM`, `REINDEX`, `GRANT`, `REVOKE`) |
 | **Délai maximal** | `executor.py` | une requête de plus de 10 s est interrompue |
-| **Clé d'API** | `app.py` | lue dans les *Secrets* de Streamlit ou une variable d'environnement, jamais dans le code ; `.gitignore` exclut `.env` et `secrets.toml` |
+| **Clé d'API** | `app.py` | `LLM_API_KEY`, lue dans les *Secrets* de Streamlit ou une variable d'environnement, jamais dans le code ; `.gitignore` exclut `.env` et `secrets.toml` |
 | **Quota protégé** | `app.py` | en ligne, limite de 15 questions par session |
 
 Tout est vérifié par des tests automatiques (`python tests.py`), y compris des tentatives d'injection (`SELECT 1; DROP TABLE Album;`).
@@ -382,30 +382,70 @@ Tout est vérifié par des tests automatiques (`python tests.py`), y compris des
 
 ## 10. Mettre l'application en ligne (gratuit)
 
-Le modèle local (Ollama) ne peut pas tourner sur un hébergement gratuit (pas de carte graphique, peu de mémoire). La version en ligne utilise donc un **modèle hébergé** via l'API gratuite de Groq ; le choix est **automatique** : si la variable `GROQ_API_KEY` existe, l'application utilise Groq, sinon elle utilise Ollama.
+Le modèle local (Ollama) ne peut pas tourner sur un hébergement gratuit (pas de carte graphique, peu de mémoire). La version en ligne utilise donc un **modèle hébergé**, via **n'importe quelle API compatible OpenAI**. Le choix est **automatique** : si la variable `LLM_API_KEY` (ou l'ancienne `GROQ_API_KEY`) existe, l'application appelle l'API ; sinon elle utilise Ollama.
+
+### Réglages (variables d'environnement ou « Secrets » de Streamlit)
+
+| Variable | Rôle | Valeur par défaut |
+|---|---|---|
+| `LLM_API_KEY` | clé de l'API (active le mode en ligne) | aucune |
+| `LLM_BASE_URL` | adresse de l'API | `https://api.groq.com/openai/v1` |
+| `LLM_MODEL` | nom du modèle chez ce fournisseur | `llama-3.3-70b-versatile` |
+
+### Fournisseurs gratuits possibles
+
+> Les offres gratuites, leurs quotas et leurs noms de modèles **changent souvent** : vérifier la page du fournisseur avant de choisir.
+
+| Fournisseur | Obtenir une clé | `LLM_BASE_URL` | `LLM_MODEL` (exemple) | Remarques |
+|---|---|---|---|---|
+| **Google Gemini** (AI Studio) | aistudio.google.com/apikey | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-2.5-flash` ou `gemini-2.5-flash-lite` | offre gratuite sans carte bancaire ; non disponible dans certaines régions (Union européenne, Royaume-Uni, Suisse) ; hors de ces régions, les requêtes de l'offre gratuite peuvent servir à améliorer les produits de Google |
+| **OpenRouter** | openrouter.ai/keys | `https://openrouter.ai/api/v1` | un modèle dont le nom finit par `:free` (liste sur openrouter.ai/models) | les modèles gratuits changent régulièrement |
+| **Groq** | console.groq.com/keys | *(défaut)* | nom actuel sur console.groq.com/docs/models | peut dépendre de la région et des modèles disponibles |
+| **Mistral** | console.mistral.ai | `https://api.mistral.ai/v1` | `mistral-small-latest` | quota gratuit à vérifier |
 
 ### Étapes
 
 1. **Pousser le projet sur GitHub** (avec `data/chinook.sqlite`, **sans** aucune clé).
-2. **Créer une clé gratuite** sur https://console.groq.com/keys (sans carte bancaire).
+2. **Créer une clé gratuite** chez l'un des fournisseurs ci-dessus.
 3. Sur https://share.streamlit.io : **New app** → choisir le dépôt → fichier principal `app.py`.
-4. Dans **Advanced settings → Secrets**, coller :
+4. Dans **Advanced settings → Secrets**, coller les trois réglages. Exemple avec Google Gemini :
 
    ```toml
-   GROQ_API_KEY = "gsk_..."
-   GROQ_MODEL = "llama-3.3-70b-versatile"
+   LLM_API_KEY = "AIza..."
+   LLM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+   LLM_MODEL = "gemini-2.5-flash"
    ```
 
-   Les noms de modèles gratuits changent souvent : vérifier la liste actuelle sur https://console.groq.com/docs/models.
-5. Cliquer sur **Deploy**. Le lien public (`<nom>.streamlit.app`) est accessible à tous.
+   Exemple avec OpenRouter :
 
-Chaque `git push` met le site à jour automatiquement en environ une minute.
+   ```toml
+   LLM_API_KEY = "sk-or-..."
+   LLM_BASE_URL = "https://openrouter.ai/api/v1"
+   LLM_MODEL = "<un-modele>:free"
+   ```
+
+5. Cliquer sur **Deploy**. Le lien public (`<nom>.streamlit.app`) est accessible à tous. Chaque `git push` met le site à jour automatiquement en environ une minute.
+
+Pour **changer de fournisseur** plus tard, il suffit de modifier les Secrets : aucun changement de code.
+
+### Alternative sans aucune API : votre PC + un lien public
+
+Pour montrer **exactement le modèle évalué** (`qwen2.5-coder:7b` via Ollama), l'application peut rester sur votre PC et être exposée par un tunnel gratuit (Cloudflare) :
+
+```powershell
+winget install --id Cloudflare.cloudflared
+python -m streamlit run app.py
+cloudflared tunnel --url http://localhost:8501     # dans un second terminal
+```
+
+Le lien `https://….trycloudflare.com` affiché fonctionne **tant que le PC, Ollama et les deux terminaux restent ouverts** ; il change à chaque redémarrage du tunnel. À réserver aux démonstrations (jury, enseignant), et à fermer ensuite : les visiteurs utilisent la puissance de votre machine.
 
 ### À savoir
 
-- L'application gratuite **se met en veille après environ 12 h sans visite** et se réveille à la visite suivante (quelques secondes). Il n'existe pas de moyen gratuit de la garder éveillée en permanence : avant une démonstration, ouvrir le lien une fois.
-- **Le modèle en ligne n'est pas le modèle évalué.** Les résultats de la [section 8](#8-résultats) concernent `qwen2.5-coder:7b` via Ollama. Le site est une **démonstration**. Pour mesurer le modèle en ligne, lancer `evaluate.py` avec la clé définie (ajouter une courte pause entre les appels : le quota gratuit est limité par minute).
-- Le quota gratuit est **partagé** entre tous les visiteurs. S'il est épuisé, l'application demande de réessayer plus tard.
+- L'application gratuite **se met en veille après environ 12 h sans visite** et se réveille à la visite suivante (quelques secondes). Avant une démonstration, ouvrir le lien une fois.
+- **Le modèle en ligne n'est pas le modèle évalué.** Les résultats de la [section 8](#8-résultats) concernent `qwen2.5-coder:7b` via Ollama. Le site est une **démonstration**. Pour mesurer le modèle en ligne, lancer `evaluate.py` avec les réglages définis (ajouter une pause entre les appels : les quotas gratuits sont limités par minute et par jour).
+- Le quota gratuit est **partagé** entre tous les visiteurs, d'où la limite de 15 questions par session. S'il est épuisé, l'application demande de réessayer plus tard.
+- Certains modèles « qui réfléchissent » renvoient un bloc `<think>…</think>` : il est ignoré automatiquement par le nettoyage du SQL.
 
 ---
 
@@ -485,8 +525,10 @@ python tests.py
 | `ModuleNotFoundError: No module named 'ollama'` | bibliothèque Python manquante | `python -m pip install ollama` (inutile avec `--mock`). |
 | Première réponse très lente | chargement du modèle en mémoire | Normal : 30 à 60 s la première fois. |
 | `unexpected keyword argument 'width'` | version de Streamlit trop ancienne | `python -m pip install -U streamlit`. |
-| Erreur 404 « model not found » (version en ligne) | le modèle gratuit a été retiré | Choisir un modèle de la liste actuelle (https://console.groq.com/docs/models) et mettre à jour `GROQ_MODEL`. |
+| Erreur 404 « model not found » (version en ligne) | le modèle gratuit a été retiré ou son nom est faux | Choisir un modèle de la liste actuelle du fournisseur et mettre à jour `LLM_MODEL`. |
+| Erreur 401 ou 403 (version en ligne) | clé refusée ou mal copiée, ou service non disponible dans votre région | Recréer la clé (sans espace ni guillemet en trop dans les Secrets) ; sinon essayer un autre fournisseur du tableau de la [section 10](#10-mettre-lapplication-en-ligne-gratuit). |
 | Erreur 429 (version en ligne) | quota gratuit atteint | Attendre quelques minutes ; en évaluation, ajouter une pause entre les appels. |
+| « Service injoignable » (version en ligne) | `LLM_BASE_URL` incorrect ou fournisseur inaccessible | Vérifier l'adresse (elle se termine généralement par `/v1`, sauf Gemini : `…/v1beta/openai/`) et tester un autre fournisseur. |
 | `FileNotFoundError: results_….json` en lançant `report.py` | l'évaluation n'a pas encore été faite | Lancer d'abord `python evaluate.py --config all`. |
 | Les résultats diffèrent légèrement d'une machine à l'autre | calcul numérique différent (CPU / GPU) | Normal ; la graine fixe garantit la reproductibilité sur une même machine. |
 
