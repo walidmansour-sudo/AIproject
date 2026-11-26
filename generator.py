@@ -70,7 +70,8 @@ def build_messages(schema: str, question: str, examples=None, previous_sql=None,
     return messages
 
 
-RETRY_CODES = {429, 500, 502, 503, 504}   # surcharge ou panne passagère : on réessaie
+RETRY_CODES = {500, 502, 503, 504}        # surcharge ou panne passagère : on réessaie
+# 429 = quota gratuit épuisé : réessayer ne sert à rien (et consomme du quota) -> modèle suivant
 RETRY_DELAYS = (2, 5, 10)                  # secondes d'attente avant chaque nouvel essai
 
 
@@ -91,8 +92,9 @@ def _post_once(base: str, key: str, model: str, messages) -> str:
 
 def _call_api(messages, model=None) -> str:
     """Appel d'une API compatible OpenAI, sans dépendance supplémentaire.
-    Réessaie automatiquement en cas de surcharge (429, 503...) puis passe au modèle de secours
-    (LLM_FALLBACK_MODEL) s'il est défini. Une erreur définitive (clé refusée...) n'est pas réessayée."""
+    Réessaie automatiquement en cas de surcharge (503...) puis passe au modèle de secours
+    (LLM_FALLBACK_MODEL) s'il est défini. Un quota épuisé (429) ou une erreur définitive (clé refusée...)
+    n'est pas réessayé sur le même modèle."""
     key, base, default_model = _api_settings()
     models = [model or default_model]
     fallback = os.environ.get("LLM_FALLBACK_MODEL")

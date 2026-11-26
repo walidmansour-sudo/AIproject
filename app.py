@@ -176,7 +176,10 @@ if prompt:
             with st.spinner("Je génère la requête…"):
                 res = solve(prompt, get_schema(), conn, None, EXAMPLES if use_examples else None, retries, model)
         except Exception as e:
-            if CLOUD:
+            if CLOUD and "429" in str(e):
+                st.error("Le quota gratuit du service de génération est épuisé pour le moment (limite par minute ou par jour, "
+                         "partagée entre les visiteurs). Réessaie dans quelques minutes, ou plus tard dans la journée.")
+            elif CLOUD:
                 st.error(f"Le service de génération n'a pas répondu : {e}\n\nIl est peut-être surchargé (quota gratuit partagé) : réessaie dans une minute.")
             else:
                 st.error(f"Impossible de joindre ollama ou le modèle « {model} » : {e}\n\n"
