@@ -1,6 +1,7 @@
 """Étape 3 : génération d'une requête SQL à partir du schéma et d'une question en français."""
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -13,6 +14,7 @@ MODEL = "qwen2.5-coder:7b"   # modèle ollama local (commande : ollama list)
 #   LLM_API_KEY   clé de l'API                      (obligatoire pour activer le mode en ligne)
 #   LLM_BASE_URL  adresse de l'API                  (défaut : Groq)
 #   LLM_MODEL     nom du modèle chez ce fournisseur (défaut : llama-3.3-70b-versatile)
+#   LLM_FALLBACK_MODEL  modèle de secours, essayé si le premier est surchargé ou retiré (facultatif)
 # Les anciens noms GROQ_API_KEY / GROQ_MODEL restent acceptés.
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
 DEFAULT_API_MODEL = "llama-3.3-70b-versatile"
@@ -66,26 +68,51 @@ def build_messages(schema: str, question: str, examples=None, previous_sql=None,
     return messages
 
 
-def _call_api(messages, model=None) -> str:
-    """Appel d'une API compatible OpenAI, sans dépendance supplémentaire."""
-    key, base, default_model = _api_settings()
-    payload = {"model": model or default_model, "messages": messages, "temperature": 0}
+RETRY_CODES = {429, 500, 502, 503, 504}   # surcharge ou panne passagère : on réessaie
+RETRY_DELAYS = (2, 5, 10)                  # secondes d'attente avant chaque nouvel essai
+
+
+def _post_once(base: str, key: str, model: str, messages) -> str:
+    payload = {"model": model, "messages": messages, "temperature": 0}
     if "groq.com" in base:
         payload["seed"] = 42   # reproductibilité (ce paramètre n'est pas accepté partout)
     req = urllib.request.Request(
         f"{base}/chat/completions", data=json.dumps(payload).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
                  "User-Agent": "text2sql-chinook/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.load(r)
-        return data["choices"][0]["message"]["content"] or ""
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Le service de génération a répondu {e.code} : {e.read().decode(errors='replace')[:300]}") from e
-    except urllib.error.URLError as e:
-        raise RuntimeError(f"Service injoignable ({e.reason}). Vérifie LLM_BASE_URL et ta connexion.") from e
-    except (KeyError, IndexError, ValueError) as e:
-        raise RuntimeError(f"Réponse inattendue du service de génération : {e}") from e
+    with urllib.request.urlopen(req, timeout=90) as r:
+        data = json.load(r)
+    return data["choices"][0]["message"]["content"] or ""
+
+
+def _call_api(messages, model=None) -> str:
+    """Appel d'une API compatible OpenAI, sans dépendance supplémentaire.
+    Réessaie automatiquement en cas de surcharge (429, 503...) puis passe au modèle de secours
+    (LLM_FALLBACK_MODEL) s'il est défini. Une erreur définitive (clé refusée...) n'est pas réessayée."""
+    key, base, default_model = _api_settings()
+    models = [model or default_model]
+    fallback = os.environ.get("LLM_FALLBACK_MODEL")
+    if fallback and fallback not in models:
+        models.append(fallback)
+
+    last_error = None
+    for m in models:
+        for delay in (0,) + RETRY_DELAYS:
+            if delay:
+                time.sleep(delay)
+            try:
+                return _post_once(base, key, m, messages)
+            except urllib.error.HTTPError as e:
+                body = e.read().decode(errors="replace")[:300]
+                last_error = RuntimeError(f"Le service de génération a répondu {e.code} (modèle {m}) : {body}")
+                if e.code not in RETRY_CODES:
+                    break                      # erreur définitive pour ce modèle : essayer le suivant
+            except urllib.error.URLError as e:
+                last_error = RuntimeError(f"Service injoignable ({e.reason}). Vérifie LLM_BASE_URL et ta connexion.")
+            except (KeyError, IndexError, ValueError) as e:
+                last_error = RuntimeError(f"Réponse inattendue du service de génération : {e}")
+                break
+    raise last_error
 
 
 def call_llm(messages, model: str = None) -> str:
